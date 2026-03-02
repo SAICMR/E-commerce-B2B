@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shipping Estimator API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+      max-width: 720px;
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+      color: #f9fafb;
+    }
+    p.lead {
+      margin: 0 0 20px;
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.16);
+      color: #6ee7b7;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .panel {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+    .panel p {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 3px 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      color: #e5e7eb;
+      word-break: break-all;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    label {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    input, select {
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+    button {
+      margin-top: 4px;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #0b1120;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(1.05);
+    }
+    .result {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+    }
+    @media (max-width: 640px) {
+      .card { border-radius: 0; min-height: 100vh; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">
+      <span>Shipping Estimator API</span>
+    </div>
+    <h1>Welcome</h1>
+    <p class="lead">
+      Your Spring Boot service is running on <code>http://localhost:8080</code>.  
+      Use the quick links or the form below to try the API.
+    </p>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Quick links (GET)</h2>
+        <p>These open directly in your browser using the sample in‑memory data.</p>
+        <div class="links">
+          <div>
+            <div style="font-size:0.75rem;color:#9ca3af;margin-bottom:2px;">Nearest warehouse</div>
+            <a href="/api/v1/warehouse/nearest?sellerId=seller-1&productId=p-1">
+              /api/v1/warehouse/nearest?sellerId=seller-1&amp;productId=p-1
+            </a>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;color:#9ca3af;margin-bottom:2px;">Shipping charge (by warehouse)</div>
+            <a href="/api/v1/shipping-charge?warehouseId=789&customerId=cust-123&deliverySpeed=STANDARD">
+              /api/v1/shipping-charge?warehouseId=789&amp;customerId=cust-123&amp;deliverySpeed=STANDARD
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Calculate shipping (POST)</h2>
+        <p>Submit a request to <code>/api/v1/shipping-charge/calculate</code>.</p>
+        <form class="form" id="calcForm">
+          <div class="field">
+            <label for="sellerId">Seller ID</label>
+            <input id="sellerId" name="sellerId" value="seller-1" />
+          </div>
+          <div class="field">
+            <label for="productId">Product ID</label>
+            <input id="productId" name="productId" value="p-1" />
+          </div>
+          <div class="field">
+            <label for="customerId">Customer ID</label>
+            <input id="customerId" name="customerId" value="cust-123" />
+          </div>
+          <div class="field">
+            <label for="speed">Delivery speed</label>
+            <select id="speed" name="speed">
+              <option value="standard">STANDARD</option>
+              <option value="express">EXPRESS</option>
+            </select>
+          </div>
+          <button type="submit">Calculate shipping</button>
+          <div id="result" class="result"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('calcForm');
+    const resultEl = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      resultEl.textContent = 'Sending request...';
+
+      const payload = {
+        sellerId: form.sellerId.value,
+        productId: form.productId.value,
+        customerId: form.customerId.value,
+        deliverySpeed: form.speed.value
+      };
+
+      try {
+        const res = await fetch('/api/v1/shipping-charge/calculate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resultEl.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
+
